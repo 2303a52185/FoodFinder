@@ -1,0 +1,79 @@
+:root{
+  --cream-bg: #fffaf6;
+  --card: #fff;
+  --accent: #d78f5a; /* warm caramel */
+  --muted: #7a6b60;
+  --shadow: 0 8px 22px rgba(85,70,60,0.08);
+  --radius: 12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+body{background:var(--cream-bg);color:#2b2b2b;line-height:1.4;}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:transparent;}
+.brand{font-weight:700;font-size:20px;color:var(--accent);}
+nav a{margin-left:14px;text-decoration:none;color:#2b2b2b;}
+nav a.btn{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;}
+nav a.small{padding:6px 10px;font-size:14px;border-radius:8px;}
+nav a.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 10px;border-radius:8px;}
+
+/* HERO */
+.hero{
+  background-image: url('https://images.unsplash.com/photo-1528731708534-816fe59f90a1?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c1f6b5f1b9f1a9b484f9b88c1f0c3a4');
+  background-size:cover;background-position:center;height:44vh;border-bottom-left-radius:40px;border-bottom-right-radius:40px;margin-bottom:26px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-overlay{background:linear-gradient(rgba(255,250,246,0.75), rgba(255,250,246,0.75));padding:36px;border-radius:20px;text-align:center;width:88%;}
+.hero h1{font-size:36px;color:#2b2b2b;margin-bottom:8px;}
+.hero-sub{color:var(--muted);margin-bottom:18px;}
+.hero-search{display:flex;gap:8px;max-width:800px;margin:0 auto;}
+.hero-search input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:16px;}
+.hero-search button{background:var(--accent);color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;}
+
+/* LAYOUT */
+.container{max-width:1150px;margin:28px auto;padding:0 18px;}
+.section-title{font-size:18px;margin-bottom:12px;color:#2b2b2b;font-weight:600;}
+
+/* city grid */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px;}
+.city-card{display:block;background:var(--card);padding:22px;border-radius:12px;text-decoration:none;color:#2b2b2b;box-shadow:var(--shadow);border-left:6px solid rgba(0,0,0,0.02);transition:transform .18s;}
+.city-card div{display:flex;justify-content:space-between;align-items:center;font-size:18px;}
+.city-card:hover{transform:translateY(-6px);}
+
+/* cuisine pills */
+.cuisine-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+.cuisine-pill{background:var(--card);padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);text-decoration:none;color:#2b2b2b;border:1px solid rgba(0,0,0,0.04);}
+
+/* search row on restaurants page */
+.search-row{display:flex;gap:10px;margin-bottom:18px;}
+.search-row input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:15px;}
+.search-row button{background:var(--accent);color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;}
+
+/* results grid / cards */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s;}
+.card:hover{transform:translateY(-6px);}
+.card img{width:100%;height:160px;object-fit:cover;display:block;}
+.card-content{padding:12px 14px;}
+.card h3{font-size:18px;margin-bottom:6px;}
+.meta{color:var(--muted);font-size:13px;margin-bottom:6px;}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.btn-like{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 10px;border-radius:8px;cursor:pointer;}
+.btn-like.fav{background:var(--accent);color:white;border:none;}
+
+/* auth pages */
+.auth-body{display:flex;align-items:center;justify-content:center;height:80vh;background:linear-gradient(180deg,#fffaf6,#fff6f1);}
+.auth-card{background:white;padding:26px;border-radius:14px;box-shadow:var(--shadow);width:360px;text-align:center;}
+.auth-card input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.06);}
+
+/* footer */
+.site-footer{text-align:center;padding:20px;color:var(--muted);margin-top:28px;}
+
+/* small screens */
+@media (max-width:650px){
+  .hero h1{font-size:26px;}
+  .hero{height:36vh;}
+  .city-grid{grid-template-columns:1fr;}
+  .results-grid{grid-template-columns:1fr;}
+}

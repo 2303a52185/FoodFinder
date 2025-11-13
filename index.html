@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodFinder — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">FoodFinder</div>
+    <nav>
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="btn small">Sign up</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Find the best restaurants, cafes and bars</h1>
+      <p class="hero-sub">Discover dishes by city or cuisine — save your favorites.</p>
+
+      <div class="hero-search">
+        <input id="homeSearch" placeholder="Search city or cuisine (e.g. Warangal or Italian)" />
+        <button id="homeSearchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Popular Cities</h2>
+    <div class="city-grid" id="cityGrid">
+      <!-- JS will populate city cards -->
+    </div>
+
+    <h2 class="section-title">Popular Cuisines</h2>
+    <div class="cuisine-grid" id="cuisineGrid">
+      <!-- JS will populate cuisine pills -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Powered by TheMealDB • Built with ❤️</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // populate cities/cuisines and wire search
+    const cities = ['Delhi','Mumbai','Hyderabad','Bangalore','Chennai','Pune','Goa','Jaipur','Warangal','Kochi'];
+    const cuisineList = ['Indian','Italian','Chinese','Mexican','Thai','French','American'];
+
+    const cityGrid = document.getElementById('cityGrid');
+    cities.forEach(c=>{
+      const el = document.createElement('a');
+      el.className = 'city-card';
+      el.href = `restaurants.html?city=${encodeURIComponent(c)}`;
+      el.innerHTML = `<div>${c} Restaurants <span class="chev">›</span></div>`;
+      cityGrid.appendChild(el);
+    });
+
+    const cuisineGrid = document.getElementById('cuisineGrid');
+    cuisineList.forEach(c=>{
+      const btn = document.createElement('a');
+      btn.className = 'cuisine-pill';
+      btn.href = `restaurants.html?cuisine=${encodeURIComponent(c)}`;
+      btn.textContent = c;
+      cuisineGrid.appendChild(btn);
+    });
+
+    document.getElementById('homeSearchBtn').addEventListener('click', ()=>{
+      const v = document.getElementById('homeSearch').value.trim();
+      if(!v) return;
+      // decide whether city or cuisine: send to restaurants page as-is (restaurants page handles both)
+      window.location.href = `restaurants.html?q=${encodeURIComponent(v)}`;
+    });
+    document.getElementById('homeSearch').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('homeSearchBtn').click(); });
+  </script>
+</body>
+</html>
+
+

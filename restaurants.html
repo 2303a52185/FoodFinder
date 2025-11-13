@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodFinder — Restaurants</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><a href="index.html">FoodFinder</a></div>
+    <nav>
+      <a id="userName">Guest</a>
+      <a href="favorites.html" class="btn small">Favorites</a>
+      <a id="logoutBtn" class="btn small ghost">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container restaurants-page">
+    <div class="search-row">
+      <input id="searchInput" placeholder="Search by city or cuisine..." />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="results" class="results-grid">
+      <!-- cards -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Powered by TheMealDB • Built with ❤️</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // show logged-in user name if present
+    const logged = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+    const nameEl = document.getElementById('userName');
+    const logoutBtn = document.getElementById('logoutBtn');
+    if(logged){ nameEl.textContent = logged.name; logoutBtn.style.display = 'inline-block'; }
+    else { nameEl.textContent = 'Guest'; logoutBtn.style.display = 'none'; }
+    logoutBtn.addEventListener('click', ()=>{ localStorage.removeItem('loggedInUser'); window.location.href='index.html'; });
+
+    // parse query params and run search automatically
+    const params = new URLSearchParams(location.search);
+    const city = params.get('city');
+    const cuisine = params.get('cuisine');
+    const q = params.get('q');
+
+    const input = document.getElementById('searchInput');
+    if(city){ input.value = city; window.location.hash = `city=${city}`; handleSearch(city); }
+    else if(cuisine){ input.value = cuisine; handleSearch(cuisine); }
+    else if(q){ input.value = q; handleSearch(q); }
+
+    document.getElementById('searchBtn').addEventListener('click', ()=>handleSearch(input.value.trim()));
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter') handleSearch(input.value.trim()); });
+  </script>
+</body>
+</html>
